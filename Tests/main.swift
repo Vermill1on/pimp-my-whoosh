@@ -60,5 +60,12 @@ check("tsr/taa validation", Catalog.validated([
     "r.SecondaryScreenPercentage.GameViewport": "100",
     "r.DynamicRes.OperationMode": "0",
 ])
+// 11. Texture streaming fixes, native display preset, high-DPI request
+check("retina_max streams for 200%", retina.contains("r.Streaming.Boost=2.00") && retina.contains("r.Streaming.MipBias=0.0") && retina.contains("r.Streaming.LimitPoolSizeToVRAM=0") && retina.contains("r.Tonemapper.Sharpen=0.8"))
+let native = ConfigPlan(values: Catalog.validated(Preset.builtIn.first { $0.id == "native_display" }!.values)).engineIni(from: base)
+check("native_display renders at 100%", native.contains("r.ScreenPercentage=100") && native.contains("sg.ResolutionQuality=100"))
+check("mip bias validation", Catalog.validated(["r.Streaming.MipBias": "-1", "r.Streaming.LimitPoolSizeToVRAM": "2"]).isEmpty)
+let hidpi = ConfigPlan(values: ["bAllowHighDPIInGameMode": "True", "ApplicationScale": "1.00"]).engineIni(from: base)
+check("high-DPI request written to UI section", hidpi.contains("[/Script/Engine.UserInterfaceSettings]\nbAllowHighDPIInGameMode=True\nApplicationScale=1.00") && !hidpi.contains("[SystemSettings]"))
 
 exit(failures == 0 ? 0 : 1)

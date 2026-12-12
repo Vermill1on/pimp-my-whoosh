@@ -364,6 +364,7 @@ struct SettingRow: View {
             "r.SecondaryScreenPercentage.GameViewport": 100,
             "r.Tonemapper.Sharpen": 0.5,
             "r.MipMapLODBias": 0,
+            "r.Streaming.MipBias": 0,
         ]
         let n = neutral[def.key] ?? 1
         return Swift.min(Swift.max(n, min), max)

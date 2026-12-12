@@ -101,7 +101,7 @@ enum SettingSection: String, CaseIterable, Identifiable {
         case .quality:
             return L("MyWhoosh's own menu tops out at level 3: its \"High\" is Unreal's Epic. 4 = Cinematic.")
         case .resolution:
-            return L("MyWhoosh isn't Retina-aware: it renders at the logical resolution (e.g. 1440×900 on a 2880×1800 display) and macOS scales it up ×2. Above 100% the game renders more pixels and scales them down, so the image is sharper (at a GPU cost).")
+            return L("MyWhoosh isn't Retina-aware: it renders at the logical resolution (e.g. 1440×900 on a 2880×1800 display) and macOS scales it up ×2. Above 100% the game renders more pixels and scales them down, so the image is sharper (at a GPU cost). For true 1:1 pixels, switch the display to its native resolution without HiDPI (e.g. with BetterDisplay) and use the \"Native display mode\" preset.")
         case .fps:
             return L("At every launch the game forces VSync on and a 40 FPS cap; t.MaxFPS here has higher priority. Check the result with the in-game stats.")
         case .lighting:
@@ -236,6 +236,12 @@ enum Catalog {
         SettingDef(key: "r.Streaming.UseAllMips", title: L("Always use full-resolution textures"),
                    help: L("r.Streaming.UseAllMips: 1 keeps every texture level loaded regardless of distance (default 0)."),
                    section: .detail, control: .choice(onOff)),
+        SettingDef(key: "r.Streaming.MipBias", title: L("Texture streaming quality reduction"),
+                   help: L("r.Streaming.MipBias: 0 streams full-resolution texture levels, each +1 drops one level (half the resolution). Set by the Textures group."),
+                   section: .detail, control: .slider(min: 0, max: 3, step: 0.5, decimals: 1, unit: "")),
+        SettingDef(key: "r.Streaming.LimitPoolSizeToVRAM", title: L("Limit texture memory to GPU memory"),
+                   help: L("r.Streaming.LimitPoolSizeToVRAM: 1 shrinks the texture pool to the GPU memory the engine detects, 0 keeps the size set above."),
+                   section: .detail, control: .choice(onOff)),
 
         // Effects
         SettingDef(key: "r.MotionBlurQuality", title: L("Motion blur"),
@@ -298,6 +304,10 @@ enum Catalog {
                    help: L("GameUserSettings.ini HDRDisplayOutputNits: Unreal supports 1000 and 2000 nits."),
                    section: .display, control: .choice(["1000", "2000"].map { Option(value: $0, label: "\($0) nit") }),
                    target: .gameUserSettings),
+        SettingDef(key: "bAllowHighDPIInGameMode", title: L("Request Retina (high-DPI) mode"),
+                   help: L("[/Script/Engine.UserInterfaceSettings] bAllowHighDPIInGameMode: asks Unreal for a Retina back buffer. The game's bundle declares NSHighResolutionCapable = false, so macOS will most likely refuse it."),
+                   section: .display, control: .choice([Option(value: "False", label: L("Off")), Option(value: "True", label: L("On"))]),
+                   target: .userInterface),
         SettingDef(key: "ApplicationScale", title: L("Interface scale"),
                    help: L("[/Script/Engine.UserInterfaceSettings] ApplicationScale. Not verified on MyWhoosh."),
                    section: .display, control: .slider(min: 0.75, max: 1.5, step: 0.05, decimals: 2, unit: "×"),
@@ -337,6 +347,7 @@ enum Catalog {
         "r.DynamicRes.OperationMode": .engine("0"),
         "r.StaticMeshLODDistanceScale": .engine("1.00"),
         "ApplicationScale": .engine("1.00"),
+        "bAllowHighDPIInGameMode": .engine("False"),
         "FullscreenMode": .gameUserSetting("FullscreenMode"),
         "bUseHDRDisplayOutput": .gameUserSetting("bUseHDRDisplayOutput"),
         "HDRDisplayOutputNits": .gameUserSetting("HDRDisplayOutputNits"),
@@ -351,6 +362,8 @@ enum Catalog {
         "r.Streaming.PoolSize": .follows("sg.TextureQuality"),
         "r.Streaming.Boost": .follows("sg.TextureQuality"),
         "r.MipMapLODBias": .scalable,
+        "r.Streaming.MipBias": .follows("sg.TextureQuality"),
+        "r.Streaming.LimitPoolSizeToVRAM": .scalable,
         "r.Streaming.FullyLoadUsedTextures": .engine("0"),
         "r.Streaming.UseAllMips": .engine("0"),
         "foliage.DensityScale": .follows("sg.FoliageQuality"),
@@ -415,14 +428,25 @@ struct Preset: Identifiable, Hashable {
     private static let noBlur = ["r.MotionBlurQuality": "0", "r.SceneColorFringeQuality": "0", "r.DepthOfFieldQuality": "0"]
 
     static let builtIn: [Preset] = [
-        Preset(id: "retina_max", name: L("Retina Max (14\" M2)"), summary: L("200% resolution with forced TSR anti-aliasing, balanced sharpening and maximum detail for Retina displays."),
+        Preset(id: "retina_max", name: L("Retina Max (14\" M2)"), summary: L("200% resolution with TSR, textures streamed for the 200% image, stronger sharpening against macOS's ×2 upscale and maximum detail for Retina displays."),
                values: allSG("4").merging(noBlur) { $1 }.merging([
                    "r.ScreenPercentage": "200", "r.AntiAliasingMethod": "4", "t.MaxFPS": "60", "r.VSync": "1",
-                   "r.Tonemapper.Sharpen": "0.4", "r.MaxAnisotropy": "16", "r.Streaming.PoolSize": "4000",
-                   "r.Streaming.FullyLoadUsedTextures": "1", "r.Streaming.Boost": "1.50", "r.MipMapLODBias": "-0.5",
+                   "r.Tonemapper.Sharpen": "0.8", "r.MaxAnisotropy": "16", "r.Streaming.PoolSize": "4000",
+                   "r.Streaming.FullyLoadUsedTextures": "1", "r.Streaming.Boost": "2.00", "r.MipMapLODBias": "-0.5",
+                   "r.Streaming.MipBias": "0.0", "r.Streaming.LimitPoolSizeToVRAM": "0",
                    "r.ViewDistanceScale": "2.00", "r.Shadow.MaxResolution": "4096", "r.Shadow.DistanceScale": "2.00",
                    "r.SkeletalMeshLODBias": "-1", "r.StaticMeshLODDistanceScale": "0.50",
                    "r.TSR.History.ScreenPercentage": "100", "r.TSR.ShadingRejection.Flickering": "1", "r.DynamicRes.OperationMode": "0",
+               ]) { $1 }),
+        Preset(id: "native_display", name: L("Native display mode (1:1)"), summary: L("For a display switched to its native resolution without HiDPI scaling (e.g. 3024×1964 with BetterDisplay): the game draws every physical pixel, so 100% with TSR is enough."),
+               values: allSG("4").merging(noBlur) { $1 }.merging([
+                   "r.ScreenPercentage": "100", "r.AntiAliasingMethod": "4", "t.MaxFPS": "60", "r.VSync": "1",
+                   "r.Tonemapper.Sharpen": "0.5", "r.MaxAnisotropy": "16", "r.Streaming.PoolSize": "4000",
+                   "r.Streaming.FullyLoadUsedTextures": "1", "r.Streaming.Boost": "1.25",
+                   "r.Streaming.MipBias": "0.0", "r.Streaming.LimitPoolSizeToVRAM": "0",
+                   "r.ViewDistanceScale": "2.00", "r.Shadow.MaxResolution": "4096", "r.Shadow.DistanceScale": "2.00",
+                   "r.SkeletalMeshLODBias": "-1", "r.StaticMeshLODDistanceScale": "0.50",
+                   "r.TSR.ShadingRejection.Flickering": "1", "r.DynamicRes.OperationMode": "0",
                ]) { $1 }),
         Preset(id: "max", name: L("Max"), summary: L("Everything maxed out, rendering at 150% for a sharper image."),
                values: allSG("4").merging(noBlur) { $1 }.merging([

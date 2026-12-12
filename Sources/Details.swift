@@ -41,7 +41,7 @@ extension Catalog {
         "r.MotionBlurQuality": "4", "r.DepthOfFieldQuality": "2", "r.SceneColorFringeQuality": "1",
         "r.BloomQuality": "5", "r.LensFlareQuality": "2", "r.AmbientOcclusionLevels": "-1", "r.SSR.Quality": "3",
         "r.ContactShadows": "1", "r.LightShaftQuality": "1", "r.Streaming.Boost": "1.00", "r.MipMapLODBias": "0.0", "r.VolumetricRenderTarget.Mode": "0", "r.Streaming.PoolSize": L("automatic"), "foliage.DensityScale": "1.00",
-        "foliage.LODDistanceScale": "1.00",
+        "foliage.LODDistanceScale": "1.00", "r.Streaming.MipBias": "0.0", "r.Streaming.LimitPoolSizeToVRAM": "0",
     ]
 
     static func info(for key: String) -> SettingInfo {
@@ -89,9 +89,11 @@ extension Catalog {
         "r.Streaming.PoolSize": .init(effect: .always, detail: L("Memory reserved for textures (the default lets the engine decide). If too small, textures stay blurry or \"load in\" while you ride. On Macs with 32 GB or more, 3000–4000 MB is safe.")),
 
         "r.Streaming.FullyLoadUsedTextures": .init(effect: .always, detail: L("Textures in view are loaded at full resolution right away, instead of gradually: no more blurry road or buildings that sharpen while you ride. Costs some memory and disk work.")),
-        "r.Streaming.Boost": .init(effect: .always, detail: L("Above 1 the engine asks for more detailed texture levels, also for distant surfaces: sharper scenery further away, more memory used. 1.5 is a good balance.")),
+        "r.Streaming.Boost": .init(effect: .always, detail: L("Above 1 the engine asks for more detailed texture levels, also for distant surfaces: sharper scenery further away, more memory used. The engine picks texture levels for the output size, not the render resolution: above 100% match the boost to it (2 at 200%), otherwise textures stay one level blurrier than the rest of the image.")),
         "r.MipMapLODBias": .init(effect: .always, detail: L("Negative values (−0.5, −1) pick more detailed texture levels at the same distance: everything gets sharper, but fine patterns can shimmer. Rendering above 100% smooths that out.")),
         "r.Streaming.UseAllMips": .init(effect: .always, detail: L("Keeps every texture at its highest resolution, whatever the distance. The sharpest and most memory-hungry option: makes sense on Macs with 32 GB of memory or more.")),
+        "r.Streaming.MipBias": .init(effect: .always, detail: L("How many texture levels the streamer drops on purpose to save memory. The Textures group sets it, and the project may raise it even at high levels: forcing 0 guarantees the full-resolution levels are requested. Unlike the sharpness bias it changes what is loaded, not how it's sampled.")),
+        "r.Streaming.LimitPoolSizeToVRAM": .init(effect: .always, detail: L("Apple Silicon has no separate video memory, so the engine has to estimate it. On, the texture memory set above can be silently shrunk to that estimate; Off keeps the size you chose.")),
 
         "r.MotionBlurQuality": .init(effect: .always, detail: L("Motion blur (engine base 4 = very high). At a steady riding speed it blurs the scenery on the sides: many prefer Off, which also saves a little GPU.")),
         "r.DepthOfFieldQuality": .init(effect: .content, detail: L("Background or foreground blur, used mostly in menus, the garage and cinematic shots. 0 keeps everything sharp.")),
@@ -114,6 +116,7 @@ extension Catalog {
         "bUseHDRDisplayOutput": .init(effect: .experimental, detail: L("Turns on Unreal's HDR output, for displays like the MacBook Pro's Liquid Retina XDR or an HDR monitor. Colors and brightness may look off if the game's content or UI wasn't tuned for HDR.")),
         "HDRDisplayOutputNits": .init(effect: .experimental, detail: L("Peak brightness the HDR output targets. Only used when HDR output is on; 1000 matches most XDR and HDR monitors.")),
         "ApplicationScale": .init(effect: .experimental, detail: L("Scale of the whole interface (panels, numbers, map). Useful for a more compact UI or one that's easier to read from the bike. Not verified on MyWhoosh: the game might ignore it.")),
+        "bAllowHighDPIInGameMode": .init(effect: .experimental, detail: L("Asks Unreal to render at the display's real Retina resolution instead of the logical one. The game's bundle tells macOS it isn't Retina-capable, so this most likely does nothing. It costs nothing to try: if it works, the game's resolution becomes twice as large (e.g. 3024×1964), and you should then lower the render resolution to 100% or less.")),
 
         "UnfocusedVolumeMultiplier": .init(effect: .always, detail: L("Unreal lowers the game's volume while another app is in front: by default it mutes it. Set 1 to keep hearing the game while you use a browser or a video in another window.")),
         "NSAppSleepDisabled": .init(effect: .experimental, detail: L("App Nap is how macOS slows down apps that are hidden or behind other windows. While measuring, MyWhoosh dropped to 8–16 FPS in the background. On keeps it running at full speed, at the cost of more energy use.")),

@@ -34,8 +34,8 @@ This project was developed with the help of AI (Anthropic's Claude), including t
 
 ## Features
 
-- **Presets**: Max, Balanced, Performance, or the game's own defaults, then fine-tune any setting.
-- **53 settings in 8 sections**: quality groups, render resolution and sharpening, frame rate cap and latency, view and shadow distance, effects, lighting, display and window, audio and system.
+- **Presets**: Retina Max, Native display mode (1:1), Max, Balanced, Performance, or the game's own defaults, then fine-tune any setting.
+- **62 settings in 8 sections**: quality groups, render resolution and sharpening, frame rate cap and latency, view and shadow distance, effects, lighting, display and window, audio and system.
 - **Allowed values only**: every control is limited to the values the engine accepts.
 - **The game's value next to each setting**: what MyWhoosh decided on its own (read from its files), or the engine default when the game doesn't set it.
 - **Explanations**: what each setting does, what it costs, and how certain it is to have an effect in MyWhoosh (guaranteed / depends on the route / experimental).
@@ -72,7 +72,8 @@ Findings from analysing MyWhoosh 6.2.3 (Unreal Engine 5.6) on macOS:
 - **The game re-applies its own settings at every launch.** It always forces VSync on and a **40 FPS cap**, then applies the menu presets saved in its save game, or picks them from a CPU benchmark on first run.
 - **The menu tops out below the engine's maximum.** MyWhoosh's "High" is Unreal's scalability level 3 (Epic); level 4 (Cinematic) is only reachable from the config files.
 - **`[SystemSettings]` in `Engine.ini` wins.** Values there have a higher priority than the ones the game sets through its settings API, so they stick (for the forced 40 FPS cap this comes from static analysis: check the in-game stats). But the game **removes that section when it quits**, which is why Pimp My Whoosh rewrites it right before every launch.
-- **The game isn't Retina-aware.** It renders at the logical resolution and macOS scales it up ×2. Raising `r.ScreenPercentage` above 100% (supersampling) is the biggest sharpness improvement.
+- **The game isn't Retina-aware.** Its `Info.plist` declares `NSHighResolutionCapable = false`, so macOS gives it a window at the logical resolution (e.g. 1512×982 on a 14" MacBook Pro) and scales the finished image up ×2. Raising `r.ScreenPercentage` above 100% (supersampling) is the biggest sharpness improvement available from the config files; for true 1:1 pixels the display itself has to run at its native resolution without HiDPI (e.g. with BetterDisplay), which is what the "Native display mode" preset is for.
+- **Texture streaming ignores supersampling.** Unreal picks texture levels for the output size, not the internal render resolution, so at 200% textures stay one level blurrier than the rest of the image unless `r.Streaming.Boost` is raised to match (the Retina Max preset uses 2).
 - **None of the exposed engine variables is cheat-only or read-only** in the shipping build, and MyWhoosh's C++ code never sets them directly (its Blueprint scripts are encrypted and couldn't be checked).
 - Some settings only matter if a route actually uses the feature. The world packages are compressed and their index is encrypted, but some asset paths and component names are readable in plain text: the app names the worlds where a feature was found (water in AlWathba and Japan, contact shadows in France and Bhutan, light shafts in seven worlds…). No landscape grass turned up anywhere, so `grass.densityScale` is marked as most likely without effect.
 
