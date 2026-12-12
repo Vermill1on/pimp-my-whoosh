@@ -303,3 +303,25 @@
 /* Launch options */
 "Show performance overlay" = "Mostra overlay prestazioni";
 "Apple's Metal HUD in a corner of the game: frame rate, frame time and GPU memory. Handy to see what each setting costs. Applies to the next launch from here." = "L'HUD Metal di Apple in un angolo del gioco: FPS, tempo per frame e memoria GPU. Utile per vedere quanto costa ogni impostazione. Vale dal prossimo avvio da qui.";
+
+/* Retina Max & TSR/TAA settings */
+"Retina Max (14\" M2)" = "Retina Max (14\" M2)";
+"200% resolution with forced TSR anti-aliasing, balanced sharpening and maximum detail for Retina displays." = "Risoluzione al 200% con anti-aliasing TSR forzato, nitidezza bilanciata e massimo dettaglio per display Retina.";
+"TSR history resolution" = "Risoluzione storia TSR";
+"TSR history samples" = "Campioni storia TSR";
+"TSR anti-flicker" = "Anti-sfarfallio TSR";
+"TAA quality" = "Qualità TAA";
+"Secondary viewport scale" = "Scala viewport secondaria";
+"Dynamic resolution" = "Risoluzione dinamica";
+"r.TSR.History.ScreenPercentage: internal TSR history resolution (100 = output, 200 = supersampled)." = "r.TSR.History.ScreenPercentage: risoluzione interna della storia TSR (100 = uscita, 200 = supersampling).";
+"r.TSR.History.SampleCount: temporal samples accumulated by TSR (higher = steadier edges, more ghosting)." = "r.TSR.History.SampleCount: campioni temporali accumulati da TSR (più alto = bordi più stabili, più ghosting).";
+"r.TSR.ShadingRejection.Flickering: 1 reduces high-frequency edge and specular shimmer under TSR." = "r.TSR.ShadingRejection.Flickering: 1 riduce lo sfarfallio ad alta frequenza su bordi e riflessi con TSR.";
+"r.TemporalAA.Quality: 0–2 sample quality when using TAA (r.AntiAliasingMethod = 2)." = "r.TemporalAA.Quality: qualità dei campioni da 0 a 2 con TAA (r.AntiAliasingMethod = 2).";
+"r.SecondaryScreenPercentage.GameViewport: spatial pass after TSR/TAA (100 = none)." = "r.SecondaryScreenPercentage.GameViewport: passaggio spaziale dopo TSR/TAA (100 = nessuno).";
+"r.DynamicRes.OperationMode: 0 off (keeps render resolution locked), 1 enabled if supported." = "r.DynamicRes.OperationMode: 0 disattivato (blocca la risoluzione), 1 attivo se supportato.";
+"Resolution of TSR's temporal history buffer. 100% matches the output; 200% keeps extra sub-pixel detail across frames at a GPU and memory cost." = "Risoluzione del buffer temporale TSR. 100% corrisponde all'uscita; 200% conserva più dettagli sub-pixel tra i frame a costo di GPU e memoria.";
+"How many frames TSR blends into its history. 32 stabilizes thin edges like fences and spokes; 8 reacts faster with less ghosting." = "Quanti frame TSR fonde nella storia. 32 stabilizza i bordi sottili come recinzioni e raggi; 8 reagisce più velocemente con meno ghosting.";
+"Helps suppress high-frequency shimmering on fine edges and specular highlights when TSR is active." = "Aiuta a ridurre lo sfarfallio ad alta frequenza su bordi sottili e riflessi quando TSR è attivo.";
+"Quality preset for classic TAA when r.AntiAliasingMethod is set to 2. Useful if TSR is too heavy at 200% resolution." = "Livello di qualità per il TAA classico quando r.AntiAliasingMethod è impostato su 2. Utile se TSR pesa troppo al 200% di risoluzione.";
+"Runs an additional spatial pass after TSR/TAA. Leave at 100% for maximum sharpness; values below 100% trade clarity for FPS." = "Esegue un ulteriore passaggio spaziale dopo TSR/TAA. Lascia a 100% per la massima nitidezza; valori sotto il 100% scambiano dettaglio per FPS.";
+"Disabling (0) prevents Unreal's dynamic resolution from dropping render scale under GPU load." = "Disattivando (0) si impedisce alla risoluzione dinamica di Unreal di ridurre la scala sotto carico GPU.";

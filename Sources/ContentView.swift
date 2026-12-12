@@ -359,7 +359,12 @@ struct SettingRow: View {
 
     /// Starting point when a slider is enabled: 1× / 100% when within range.
     private func neutral(_ min: Double, _ max: Double) -> Double {
-        let neutral: [String: Double] = ["r.ScreenPercentage": 100, "r.Tonemapper.Sharpen": 0.5, "r.MipMapLODBias": 0]
+        let neutral: [String: Double] = [
+            "r.ScreenPercentage": 100,
+            "r.SecondaryScreenPercentage.GameViewport": 100,
+            "r.Tonemapper.Sharpen": 0.5,
+            "r.MipMapLODBias": 0,
+        ]
         let n = neutral[def.key] ?? 1
         return Swift.min(Swift.max(n, min), max)
     }

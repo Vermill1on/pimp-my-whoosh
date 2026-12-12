@@ -1,0 +1,38 @@
+name: Build macOS App & DMG
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run tests and translation check
+        run: ./test.sh
+
+      - name: Build .app and .dmg
+        run: ./make_dmg.sh
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PimpMyWhoosh-macOS-DMG
+          path: build/PimpMyWhoosh-*.dmg
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" build/PimpMyWhoosh-*.dmg --title "Pimp My Whoosh ${GITHUB_REF_NAME}" --generate-notes

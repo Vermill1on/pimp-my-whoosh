@@ -66,6 +66,12 @@ extension Catalog {
         "r.AntiAliasingMethod": .init(effect: .always, detail: L("The engine starts from TSR (4), but the project might use something else. TSR = best quality and great at reconstructing resolution; TAA is lighter but a bit softer; FXAA is nearly free but leaves jaggies and shimmering; no AA leaves jagged edges. Above 130% resolution even TAA is very clean.")),
         "r.Tonemapper.Sharpen": .init(effect: .always, detail: L("Sharpening applied at the end of the frame: offsets the softness typical of TAA/TSR. 0.5–1 is a good range; above 1.5 bright halos appear around edges.")),
         "r.MaxAnisotropy": .init(effect: .always, detail: L("Sharpness of textures seen at a grazing angle: that's the road right in front of your rider. On Apple Silicon GPUs 16× costs next to nothing.")),
+        "r.TSR.History.ScreenPercentage": .init(effect: .experimental, detail: L("Resolution of TSR's temporal history buffer. 100% matches the output; 200% keeps extra sub-pixel detail across frames at a GPU and memory cost.")),
+        "r.TSR.History.SampleCount": .init(effect: .experimental, detail: L("How many frames TSR blends into its history. 32 stabilizes thin edges like fences and spokes; 8 reacts faster with less ghosting.")),
+        "r.TSR.ShadingRejection.Flickering": .init(effect: .experimental, detail: L("Helps suppress high-frequency shimmering on fine edges and specular highlights when TSR is active.")),
+        "r.TemporalAA.Quality": .init(effect: .experimental, detail: L("Quality preset for classic TAA when r.AntiAliasingMethod is set to 2. Useful if TSR is too heavy at 200% resolution.")),
+        "r.SecondaryScreenPercentage.GameViewport": .init(effect: .experimental, detail: L("Runs an additional spatial pass after TSR/TAA. Leave at 100% for maximum sharpness; values below 100% trade clarity for FPS.")),
+        "r.DynamicRes.OperationMode": .init(effect: .experimental, detail: L("Disabling (0) prevents Unreal's dynamic resolution from dropping render scale under GPU load.")),
 
         "t.MaxFPS": .init(effect: .always, detail: L("The game sets 40 FPS at every launch (measured). This value has higher priority. On MacBook Pros with a ProMotion display you can try 120; more FPS means more heat and fan noise during long workouts.")),
         "r.VSync": .init(effect: .always, detail: L("Syncs frames to the display: no tearing (a horizontally split image), at the cost of a little latency. The game always turns it on.")),

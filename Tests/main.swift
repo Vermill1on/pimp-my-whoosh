@@ -42,5 +42,23 @@ for p in Preset.builtIn { check("preset \(p.id) fully valid", Catalog.validated(
 check("empty file gets section", ConfigPlan(values: ["r.VSync": "1"]).engineIni(from: "") == "\n[SystemSettings]\nr.VSync=1\n")
 // 9. App Nap preference planned
 check("app nap delete when unset", ConfigPlan(values: [:]).appPreferences.first?.1 == nil)
+// 10. Retina Max preset & new AA/TSR settings
+let retina = ConfigPlan(values: Catalog.validated(Preset.builtIn.first { $0.id == "retina_max" }!.values)).engineIni(from: base)
+check("retina_max forces 200% and TSR", retina.contains("r.ScreenPercentage=200") && retina.contains("r.AntiAliasingMethod=4") && retina.contains("sg.ResolutionQuality=100"))
+check("tsr/taa validation", Catalog.validated([
+    "r.TSR.History.ScreenPercentage": "200",
+    "r.TSR.History.SampleCount": "32",
+    "r.TSR.ShadingRejection.Flickering": "1",
+    "r.TemporalAA.Quality": "2",
+    "r.SecondaryScreenPercentage.GameViewport": "101",
+    "r.DynamicRes.OperationMode": "0",
+]) == [
+    "r.TSR.History.ScreenPercentage": "200",
+    "r.TSR.History.SampleCount": "32",
+    "r.TSR.ShadingRejection.Flickering": "1",
+    "r.TemporalAA.Quality": "2",
+    "r.SecondaryScreenPercentage.GameViewport": "100",
+    "r.DynamicRes.OperationMode": "0",
+])
 
 exit(failures == 0 ? 0 : 1)

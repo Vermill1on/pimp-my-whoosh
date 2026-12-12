@@ -160,6 +160,24 @@ enum Catalog {
         SettingDef(key: "r.MaxAnisotropy", title: L("Anisotropic filtering"),
                    help: L("r.MaxAnisotropy: 1 to 16 (default 4)."),
                    section: .resolution, control: .choice(["1", "2", "4", "8", "16"].map { Option(value: $0, label: "\($0)×") })),
+        SettingDef(key: "r.TSR.History.ScreenPercentage", title: L("TSR history resolution"),
+                   help: L("r.TSR.History.ScreenPercentage: internal TSR history resolution (100 = output, 200 = supersampled)."),
+                   section: .resolution, control: .choice(["100", "125", "150", "200"].map { Option(value: $0, label: "\($0)%") })),
+        SettingDef(key: "r.TSR.History.SampleCount", title: L("TSR history samples"),
+                   help: L("r.TSR.History.SampleCount: temporal samples accumulated by TSR (higher = steadier edges, more ghosting)."),
+                   section: .resolution, control: .choice(["8", "16", "32"].map { Option(value: $0, label: $0) })),
+        SettingDef(key: "r.TSR.ShadingRejection.Flickering", title: L("TSR anti-flicker"),
+                   help: L("r.TSR.ShadingRejection.Flickering: 1 reduces high-frequency edge and specular shimmer under TSR."),
+                   section: .resolution, control: .choice(onOff)),
+        SettingDef(key: "r.TemporalAA.Quality", title: L("TAA quality"),
+                   help: L("r.TemporalAA.Quality: 0–2 sample quality when using TAA (r.AntiAliasingMethod = 2)."),
+                   section: .resolution, control: .choice(levels([L("0 · Low"), L("1 · Medium"), L("2 · High")]))),
+        SettingDef(key: "r.SecondaryScreenPercentage.GameViewport", title: L("Secondary viewport scale"),
+                   help: L("r.SecondaryScreenPercentage.GameViewport: spatial pass after TSR/TAA (100 = none)."),
+                   section: .resolution, control: .slider(min: 50, max: 150, step: 5, decimals: 0, unit: "%")),
+        SettingDef(key: "r.DynamicRes.OperationMode", title: L("Dynamic resolution"),
+                   help: L("r.DynamicRes.OperationMode: 0 off (keeps render resolution locked), 1 enabled if supported."),
+                   section: .resolution, control: .choice(onOff)),
 
         // FPS
         SettingDef(key: "t.MaxFPS", title: L("Frame rate cap"),
@@ -311,6 +329,12 @@ enum Catalog {
         "r.OneFrameThreadLag": .engine("1"),
         "r.GTSyncType": .engine("0"),
         "r.Tonemapper.Sharpen": .engineText(L("inherits from post-process")),
+        "r.TSR.History.ScreenPercentage": .engine("100"),
+        "r.TSR.History.SampleCount": .engine("16"),
+        "r.TSR.ShadingRejection.Flickering": .engine("1"),
+        "r.TemporalAA.Quality": .engine("1"),
+        "r.SecondaryScreenPercentage.GameViewport": .engine("100"),
+        "r.DynamicRes.OperationMode": .engine("0"),
         "r.StaticMeshLODDistanceScale": .engine("1.00"),
         "ApplicationScale": .engine("1.00"),
         "FullscreenMode": .gameUserSetting("FullscreenMode"),
@@ -391,6 +415,15 @@ struct Preset: Identifiable, Hashable {
     private static let noBlur = ["r.MotionBlurQuality": "0", "r.SceneColorFringeQuality": "0", "r.DepthOfFieldQuality": "0"]
 
     static let builtIn: [Preset] = [
+        Preset(id: "retina_max", name: L("Retina Max (14\" M2)"), summary: L("200% resolution with forced TSR anti-aliasing, balanced sharpening and maximum detail for Retina displays."),
+               values: allSG("4").merging(noBlur) { $1 }.merging([
+                   "r.ScreenPercentage": "200", "r.AntiAliasingMethod": "4", "t.MaxFPS": "60", "r.VSync": "1",
+                   "r.Tonemapper.Sharpen": "0.4", "r.MaxAnisotropy": "16", "r.Streaming.PoolSize": "4000",
+                   "r.Streaming.FullyLoadUsedTextures": "1", "r.Streaming.Boost": "1.50", "r.MipMapLODBias": "-0.5",
+                   "r.ViewDistanceScale": "2.00", "r.Shadow.MaxResolution": "4096", "r.Shadow.DistanceScale": "2.00",
+                   "r.SkeletalMeshLODBias": "-1", "r.StaticMeshLODDistanceScale": "0.50",
+                   "r.TSR.History.ScreenPercentage": "100", "r.TSR.ShadingRejection.Flickering": "1", "r.DynamicRes.OperationMode": "0",
+               ]) { $1 }),
         Preset(id: "max", name: L("Max"), summary: L("Everything maxed out, rendering at 150% for a sharper image."),
                values: allSG("4").merging(noBlur) { $1 }.merging([
                    "r.ScreenPercentage": "150", "t.MaxFPS": "60", "r.VSync": "1",
