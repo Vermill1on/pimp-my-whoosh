@@ -58,7 +58,7 @@
 "Display & window" = "Display e finestra";
 "Audio & system" = "Audio e sistema";
 "MyWhoosh's own menu tops out at level 3: its \"High\" is Unreal's Epic. 4 = Cinematic." = "Il menu di MyWhoosh arriva al massimo al livello 3: il suo \"High\" corrisponde a Epic di Unreal. 4 = Cinematic.";
-"MyWhoosh isn't Retina-aware: it renders at the logical resolution (e.g. 1440×900 on a 2880×1800 display) and macOS scales it up ×2. Above 100% the game renders more pixels and scales them down, so the image is sharper (at a GPU cost). For true 1:1 pixels, switch the display to its native resolution without HiDPI (e.g. with BetterDisplay) and use the \"Native display mode\" preset." = "MyWhoosh non è Retina: disegna a risoluzione logica (es. 1440×900 su un display 2880×1800) e macOS lo ingrandisce ×2. Sopra il 100% il gioco calcola più pixel e poi li riduce, quindi l'immagine è più nitida (costa GPU). Per pixel davvero 1:1, imposta il display alla risoluzione nativa senza HiDPI (es. con BetterDisplay) e usa il preset \"Modalità display nativa\".";
+"MyWhoosh isn't Retina-aware: it renders at the logical resolution (e.g. 1440×900 on a 2880×1800 display) and macOS scales it up ×2. Above 100% the game renders more pixels and scales them down, so the image is sharper (at a GPU cost). For true 1:1 pixels, switch the display to its native resolution without HiDPI (e.g. with BetterDisplay) and use the \"BetterDisplay / 1:1 (no HiDPI)\" preset." = "MyWhoosh non è Retina: disegna a risoluzione logica (es. 1440×900 su un display 2880×1800) e macOS lo ingrandisce ×2. Sopra il 100% il gioco calcola più pixel e poi li riduce, quindi l'immagine è più nitida (costa GPU). Per pixel davvero 1:1, imposta il display alla risoluzione nativa senza HiDPI (es. con BetterDisplay) e usa il preset \"BetterDisplay / 1:1 (senza HiDPI)\".";
 "At every launch the game forces VSync on and a 40 FPS cap; t.MaxFPS here has higher priority. Check the result with the in-game stats." = "All'avvio il gioco forza sempre VSync attivo e limite 40 FPS; t.MaxFPS qui ha priorità più alta. Verifica il risultato con le statistiche in gioco.";
 "It's unknown whether the project supports these techniques: they may cost a lot of performance or have no effect." = "Non si sa se il progetto supporta queste tecniche: possono costare molte prestazioni o non avere effetto.";
 "Settings that change how the game behaves when it isn't the frontmost app." = "Impostazioni che cambiano il comportamento del gioco quando non è l'app in primo piano.";
@@ -305,8 +305,8 @@
 "Apple's Metal HUD in a corner of the game: frame rate, frame time and GPU memory. Handy to see what each setting costs. Applies to the next launch from here." = "L'HUD Metal di Apple in un angolo del gioco: FPS, tempo per frame e memoria GPU. Utile per vedere quanto costa ogni impostazione. Vale dal prossimo avvio da qui.";
 
 /* Retina Max & TSR/TAA settings */
-"Retina Max (14\" M2)" = "Retina Max (14\" M2)";
-"200% resolution with TSR, textures streamed for the 200% image, stronger sharpening against macOS's ×2 upscale and maximum detail for Retina displays." = "Risoluzione al 200% con TSR, texture caricate per l'immagine al 200%, nitidezza più forte contro l'ingrandimento ×2 di macOS e massimo dettaglio per display Retina.";
+"Retina Max" = "Retina Max";
+"Best out-of-the-box quality on Retina displays: 200% resolution with TSR, textures streamed for the 200% image, stronger sharpening against macOS's ×2 upscale and maximum detail." = "Migliore qualità pronta all'uso su display Retina: risoluzione al 200% con TSR, texture caricate per l'immagine al 200%, nitidezza più forte contro l'ingrandimento ×2 di macOS e massimo dettaglio.";
 "TSR history resolution" = "Risoluzione storia TSR";
 "TSR history samples" = "Campioni storia TSR";
 "TSR anti-flicker" = "Anti-sfarfallio TSR";
@@ -327,8 +327,8 @@
 "Disabling (0) prevents Unreal's dynamic resolution from dropping render scale under GPU load." = "Disattivando (0) si impedisce alla risoluzione dinamica di Unreal di ridurre la scala sotto carico GPU.";
 
 /* Texture streaming, high-DPI & native display preset */
-"Native display mode (1:1)" = "Modalità display nativa (1:1)";
-"For a display switched to its native resolution without HiDPI scaling (e.g. 3024×1964 with BetterDisplay): the game draws every physical pixel, so 100% with TSR is enough." = "Per un display impostato alla risoluzione nativa senza scalatura HiDPI (es. 3024×1964 con BetterDisplay): il gioco disegna ogni pixel fisico, quindi basta il 100% con TSR.";
+"BetterDisplay / 1:1 (no HiDPI)" = "BetterDisplay / 1:1 (senza HiDPI)";
+"Only when your display is switched to native resolution without HiDPI scaling (e.g. 3024×1964 via BetterDisplay): draws every physical pixel at 100% with TSR." = "Solo quando il display è impostato alla risoluzione nativa senza scalatura HiDPI (es. 3024×1964 con BetterDisplay): disegna ogni pixel fisico al 100% con TSR.";
 "Texture streaming quality reduction" = "Riduzione qualità streaming texture";
 "r.Streaming.MipBias: 0 streams full-resolution texture levels, each +1 drops one level (half the resolution). Set by the Textures group." = "r.Streaming.MipBias: 0 carica i livelli di texture a piena risoluzione, ogni +1 scende di un livello (metà risoluzione). Lo imposta il gruppo Texture.";
 "How many texture levels the streamer drops on purpose to save memory. The Textures group sets it, and the project may raise it even at high levels: forcing 0 guarantees the full-resolution levels are requested. Unlike the sharpness bias it changes what is loaded, not how it's sampled." = "Quanti livelli di texture lo streaming scarta di proposito per risparmiare memoria. Lo imposta il gruppo Texture e il progetto potrebbe alzarlo anche ai livelli alti: forzare 0 garantisce che vengano richiesti i livelli a piena risoluzione. A differenza del bias di nitidezza cambia cosa viene caricato, non come viene campionato.";
